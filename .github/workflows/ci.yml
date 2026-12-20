@@ -19,7 +19,7 @@ jobs:
         run: |
           dotnet tool install --tool-path ./tool --add-source ./nupkg SettlementRecon
           ./tool/settle-recon --provider samples/provider.csv --ledger samples/ledger.csv || test $? -eq 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nupkg
           path: nupkg/*.nupkg
